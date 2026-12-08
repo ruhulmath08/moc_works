@@ -1,0 +1,71 @@
+import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:get_it/get_it.dart';
+import 'package:moc_mobile/core/network/auth_session_store.dart';
+import 'package:moc_mobile/core/network/dio_client.dart';
+import 'package:moc_mobile/data/data_source/app_preferences.dart';
+import 'package:moc_mobile/data/data_source/auth_remote_data_source.dart';
+import 'package:moc_mobile/data/data_source/auth_remote_data_source_impl.dart';
+import 'package:moc_mobile/data/data_source/auth_session_store_impl.dart';
+import 'package:moc_mobile/data/repositories/auth_repository_impl.dart';
+import 'package:moc_mobile/domain/repositories/auth_repository.dart';
+import 'package:moc_mobile/domain/use_cases/clear_app_data_use_case.dart';
+import 'package:moc_mobile/domain/use_cases/clear_session_use_case.dart';
+import 'package:moc_mobile/domain/use_cases/get_session_use_case.dart';
+import 'package:moc_mobile/domain/use_cases/save_session_use_case.dart';
+import 'package:moc_mobile/domain/use_cases/sign_in_use_case.dart';
+import 'package:moc_mobile/presentation/auth/bloc/sign_in_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+final GetIt sl = GetIt.instance;
+
+Future<void> configureDependencies() async {
+  final prefs = await SharedPreferences.getInstance();
+
+  sl.registerLazySingleton<SharedPreferences>(() => prefs);
+  sl.registerLazySingleton<AppPreferences>(() => AppPreferences(sl()));
+
+  sl.registerLazySingleton<FlutterSecureStorage>(
+    () => const FlutterSecureStorage(
+      aOptions: AndroidOptions(),
+      iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock),
+    ),
+  );
+
+  sl.registerLazySingleton<AuthSessionStore>(
+    () => AuthSessionStoreImpl(sl()),
+  );
+
+  sl.registerLazySingleton<Dio>(() => createDio(sessionStore: sl()));
+
+  sl.registerLazySingleton<AuthRemoteDataSource>(
+    () => AuthRemoteDataSourceImpl(sl()),
+  );
+
+  sl.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(
+      remoteDataSource: sl(),
+      sessionStore: sl(),
+    ),
+  );
+
+  sl.registerLazySingleton(() => SignInUseCase(authRepository: sl()));
+  sl.registerLazySingleton(() => SaveSessionUseCase(sl()));
+  sl.registerLazySingleton(() => GetSessionUseCase(sl()));
+  sl.registerLazySingleton(() => ClearSessionUseCase(sl()));
+  sl.registerLazySingleton(
+    () => ClearAppDataUseCase(
+      authRepository: sl(),
+      appPreferences: sl(),
+      secureStorage: sl(),
+    ),
+  );
+
+  sl.registerFactory(
+    () => SignInBloc(
+      loginUseCase: sl(),
+      saveSessionUseCase: sl(),
+      appPreferences: sl(),
+    ),
+  );
+}

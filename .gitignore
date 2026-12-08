@@ -1,0 +1,49 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+*.db
+
+# Node / web
+node_modules/
+web/dist/
+
+# Flutter / Dart (mobile also has its own .gitignore)
+mobile/.dart_tool/
+mobile/.flutter-plugins-dependencies
+mobile/.pub-cache/
+mobile/.pub/
+mobile/build/
+mobile/.fvm/
+mobile/*.iml
+mobile/.idea/
+
+# IDE / editor
+.idea/
+*.iml
+*.swp
+*~
+
+# Uploads (keep directory markers if present)
+api/uploads/*
+!api/uploads/.gitkeep
+api_for_app/uploads/*
+!api_for_app/uploads/.gitkeep

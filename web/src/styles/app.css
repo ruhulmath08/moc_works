@@ -1,0 +1,353 @@
+:root {
+  --ink: #1c1915;
+  --muted: #6d655c;
+  --cream: #f7f3ec;
+  --paper: #fffdf9;
+  --line: #e3dacd;
+  --pine: #1e3a32;
+  --clay: #c4622d;
+  --danger: #8d2e2e;
+  --ok: #1d6b45;
+  --bg: #f4efe8;
+  --shadow: 0 24px 60px rgba(40, 28, 16, 0.14);
+  color: var(--ink);
+  font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at top left, rgba(196, 98, 45, 0.16), transparent 32%),
+    var(--bg);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.shell a {
+  color: var(--clay);
+  font-weight: 600;
+}
+
+.shell {
+  width: min(1040px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: max(24px, env(safe-area-inset-top)) 0 max(24px, env(safe-area-inset-bottom));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+}
+
+.card {
+  display: grid;
+  background: var(--paper);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 36px 28px;
+  background:
+    linear-gradient(160deg, rgba(196, 98, 45, 0.22), transparent 42%),
+    var(--pine);
+  color: var(--cream);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background:
+    linear-gradient(135deg, transparent 48%, var(--clay) 48%),
+    var(--cream);
+}
+
+.intro h1 {
+  margin: 18px 0 12px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.intro p,
+.switch,
+.session {
+  margin: 0;
+}
+
+.intro p {
+  max-width: 28ch;
+  color: rgba(247, 243, 236, 0.82);
+}
+
+.form-wrap {
+  padding: 32px 24px 28px;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span,
+.upload-copy strong {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbf9f5;
+  padding: 12px 14px;
+  font-size: 16px;
+}
+
+.field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(30, 58, 50, 0.16);
+}
+
+.upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px dashed #cbbfae;
+  border-radius: 16px;
+  background: #fbf9f5;
+  cursor: pointer;
+}
+
+.upload:focus-within {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(30, 58, 50, 0.16);
+}
+
+.upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.upload-preview {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 14px;
+  object-fit: cover;
+  background: #efe8dc;
+}
+
+.upload-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--pine);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.upload-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.upload-copy span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.message {
+  min-height: 1.25em;
+  margin: 0;
+  font-size: 14px;
+}
+
+.message.error {
+  color: var(--danger);
+}
+
+.message.ok {
+  color: var(--ok);
+}
+
+.button {
+  border: 0;
+  border-radius: 999px;
+  background: var(--pine);
+  color: var(--cream);
+  font-weight: 650;
+  padding: 14px 18px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #27493f;
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+@media (max-width: 520px) {
+  .shell {
+    width: min(1040px, calc(100% - 20px));
+  }
+
+  .intro {
+    gap: 20px;
+    padding: 28px 20px;
+  }
+
+  .intro h1 {
+    font-size: 40px;
+  }
+
+  .form-wrap {
+    padding: 24px 18px 22px;
+  }
+
+  .card {
+    border-radius: 20px;
+  }
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--pine);
+  border: 1px solid var(--line);
+}
+
+.switch {
+  margin-top: 18px;
+  color: var(--muted);
+}
+
+.account {
+  padding: 32px 24px;
+  gap: 24px;
+  align-items: center;
+}
+
+.account img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 24px;
+  background: #efe8dc;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--clay);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.account h1 {
+  margin: 0 0 8px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.account p {
+  margin: 0 0 8px;
+}
+
+.session {
+  color: var(--muted);
+}
+
+.account .button {
+  margin-top: 12px;
+}
+
+@media (min-width: 860px) {
+  .card {
+    grid-template-columns: 0.9fr 1.1fr;
+    min-height: 640px;
+  }
+
+  .intro,
+  .form-wrap {
+    padding: 48px 44px;
+  }
+
+  .account {
+    grid-template-columns: 180px 1fr;
+    padding: 48px;
+  }
+
+  .account img {
+    width: 180px;
+    height: 180px;
+  }
+}

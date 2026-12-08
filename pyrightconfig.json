@@ -1,0 +1,19 @@
+{
+  "venvPath": "api",
+  "venv": ".venv",
+  "extraPaths": ["api"],
+  "executionEnvironments": [
+    {
+      "root": "api",
+      "extraPaths": ["."],
+      "venv": ".venv",
+      "venvPath": "."
+    },
+    {
+      "root": "api_for_app",
+      "extraPaths": ["."],
+      "venv": ".venv",
+      "venvPath": "."
+    }
+  ]
+}
