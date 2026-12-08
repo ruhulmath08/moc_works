@@ -42,8 +42,10 @@ mobile/.idea/
 *.swp
 *~
 
-# Uploads (keep directory markers if present)
+# Uploads (keep markers + default assets; ignore user-uploaded files)
 api/uploads/*
 !api/uploads/.gitkeep
+!api/uploads/partner-default.png
 api_for_app/uploads/*
 !api_for_app/uploads/.gitkeep
+!api_for_app/uploads/demo-user.png
