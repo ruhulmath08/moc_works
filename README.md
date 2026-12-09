@@ -101,7 +101,7 @@ Seeded into `moc_works_app.app_users` by `python -m scripts.seed_demo_user` in [
 | [`api/README.md`](api/README.md)                 | Moc Works API setup, endpoints, signup/login examples, partner summary                |
 | [`web/README.md`](web/README.md)                 | React app setup, pages, session storage, continue/stop playback                       |
 | [`api_for_app/README.md`](api_for_app/README.md) | Mobile API setup, email/password signup (multipart), handoff step-by-step for Flutter |
-| [`mobile/README.md`](mobile/README.md)           | Flutter client setup (FVM), architecture, demo login, handoff checklist               |
+| [`mobile/README.md`](mobile/README.md)           | Flutter client setup (FVM), handoff, silent re-handoff, emulator hosts                |
 | [`docs/PARTNER.md`](docs/PARTNER.md)             | Full partner / silent WebView login: architecture, headers, handoff flow, security    |
 
 ### When to read which

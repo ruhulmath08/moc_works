@@ -204,6 +204,12 @@ In Flutter, open `handoff_url` in a WebView **soon** (the code expires in about 
 
 The Moc Works web page exchanges the code, stores the session, and opens Home. No Moc Works email/password form.
 
+### Step E — Session timeout (silent re-handoff)
+
+When the Moc Works **web** access token expires, the site navigates to `/` (login). The Flutter client in [`../mobile/`](../mobile/) intercepts that URL, requests a **new** handoff with the same mobile Bearer token, and reloads the WebView — so the user never sees the Moc Works login form.
+
+See [`../mobile/README.md`](../mobile/README.md#silent-re-handoff-session-timeout).
+
 ## Endpoints
 
 | Method | Path                      | Auth   | Purpose                                   |
@@ -220,8 +226,9 @@ The Moc Works web page exchanges the code, stores the session, and opens Home. N
 2. Store the mobile `access_token`.
 3. On “Open library”, call `/api/v1/library/handoff` with that token.
 4. Load `handoff_url` in the WebView.
-5. Do **not** put `MOC_WORKS_PARTNER_KEY` or `PARTNER_API_KEY` in the app.
-6. On a real phone, change `127.0.0.1` hosts to LAN/public URLs the phone can reach.
+5. On web session expiry (WebView → `/`), call `/library/handoff` again and reload — do not show Moc Works login.
+6. Do **not** put `MOC_WORKS_PARTNER_KEY` or `PARTNER_API_KEY` in the app.
+7. On a real phone, change `127.0.0.1` hosts to LAN/public URLs the phone can reach.
 
 ## Errors you may see
 

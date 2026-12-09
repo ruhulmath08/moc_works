@@ -207,9 +207,21 @@ final url = Uri.parse('https://WEB_HOST/handoff').replace(
 ## Session behavior after handoff
 
 - Home and Watch Later start a timer from the access token `exp`.
-- When the token expires, the web app clears the session and returns to login.
+- When the token expires, the web app clears the session and returns to login (`/`).
 - On the player, **Stop playback** also stops when the token expires; **Keep playing** does not redirect on expiry.
 - Raise `ACCESS_TOKEN_EXPIRE_MINUTES` if users need a longer silent session.
+
+### Partner app option: silent re-handoff (Flutter)
+
+The ready client in [`../mobile/`](../mobile/) does **not** show the Moc Works login page on expiry. It:
+
+1. Detects navigation to `/` in the WebView and blocks/hides it.
+2. Calls its backend again (`POST /api/v1/library/handoff` on `api_for_app`).
+3. Reloads the WebView with the new `handoff_url`.
+
+That keeps the library experience password-free as long as the **mobile** session is still valid. Details: [`../mobile/README.md`](../mobile/README.md#silent-re-handoff-session-timeout).
+
+Alternative (web-side): exchange the stored `refresh_token` via `POST /api/v1/auth/refresh` before redirecting to `/`. The stock web app does not do this yet.
 
 ## Security notes
 

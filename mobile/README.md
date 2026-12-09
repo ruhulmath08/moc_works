@@ -31,6 +31,7 @@ lib/
   presentation/        # BLoC, pages, shared widgets
     auth/
     home/
+    moc_video/         # library WebView + silent re-handoff
 ```
 
 - **get_it** — centralized DI in `lib/core/di/injection.dart`
@@ -59,7 +60,47 @@ Flutter WebView → web/handoff?code=… → /videos
 3. Open the returned `handoff_url` in a WebView soon (code expires in ~60s, one-time use).
 4. Never put `MOC_WORKS_PARTNER_KEY` / `PARTNER_API_KEY` in the app.
 
-Handoff domain/data types live under `lib/domain` and `lib/data/.../handoff/`. Wire them in DI and load the WebView from Home when you finish the UI step.
+Handoff domain/data types live under `lib/domain` and `lib/data/.../handoff/`.
+UI flow: Home → `MocVideoBloc` / `MocVideoPage` → `MocVideoWebView`.
+
+### Silent re-handoff (session timeout)
+
+The Moc Works web app clears its session and navigates to `/` (login) when the **library** access token expires. The Flutter app does **not** show that login page. Instead:
+
+```text
+WebView sees navigate → /
+  │  NavigationDecision.prevent + loading overlay
+  v
+MocVideoBloc ← MocVideoSessionExpired
+  │  POST /api/v1/library/handoff  (same mobile Bearer token)
+  v
+WebView loads new handoff_url → /handoff → /videos
+```
+
+| Piece | Role |
+| ----- | ---- |
+| `lib/core/network/moc_web_urls.dart` | Detects Moc Works login URL (`/`) |
+| `MocVideoWebView` | Intercepts login navigation, hides it behind a loader, notifies the bloc |
+| `MocVideoBloc` | Requests a fresh handoff; ignores duplicate refreshes while one is in flight |
+| `MocVideoPage` | Shows overlay while refreshing; retry UI if re-handoff fails |
+
+Notes:
+
+- Requires a still-valid **mobile** `access_token` to call `/library/handoff` again.
+- Mid-playback may interrupt when the web session ends; the library reopens after re-handoff.
+- This is app-side only; `web/src/session.js` still redirects to `/` on expiry.
+
+### Android emulator hosts
+
+Inside the emulator, `127.0.0.1` is the emulator itself. Debug builds rewrite host loopback to `10.0.2.2`:
+
+| Concern | Where |
+| ------- | ----- |
+| Mobile API base | `ApiConstants` → `http://10.0.2.2:8001` |
+| WebView page URL | `resolveEmulatorUrl()` in `emulator_url.dart` |
+| API calls from the web page | `API_BASE` in `web/src/session.js` uses `window.location.hostname` (so `10.0.2.2:8000` when the page was opened via `10.0.2.2`) |
+
+Keep Moc Works API (`:8000`), web (`:8080`), and `api_for_app` (`:8001`) running on the host when testing the WebView.
 
 ## Run
 

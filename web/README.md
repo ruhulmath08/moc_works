@@ -37,6 +37,8 @@ The video list logs out when the access token expires. On the player, the two pl
 
 Session length comes from `ACCESS_TOKEN_EXPIRE_MINUTES` in `api/.env`.
 
+`API_BASE` uses the page hostname (port `8000`) so an Android emulator WebView opened via `http://10.0.2.2:8080` calls `http://10.0.2.2:8000` instead of the emulator’s own `127.0.0.1`.
+
 ## Partner / Flutter WebView
 
 Another app should not call the partner API from the device. Its backend requests a `handoff_code`, then the WebView opens:
@@ -44,5 +46,7 @@ Another app should not call the partner API from the device. Its backend request
 ```text
 http://127.0.0.1:8080/handoff?code=<handoff_code>
 ```
+
+On access-token expiry this app still navigates to `/`. The Flutter client can intercept that and silently request a new handoff instead of showing login — see [`../mobile/README.md`](../mobile/README.md#silent-re-handoff-session-timeout).
 
 Full request/response details, headers, errors, and security notes: [`../docs/PARTNER.md`](../docs/PARTNER.md).
