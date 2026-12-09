@@ -23,7 +23,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
     try {
       final HandoffEntity handoff = await handoffUseCase.call();
-      emit(state.copyWith(signInState: HomeStateEnum.success));
+      emit(
+        state.copyWith(
+          signInState: HomeStateEnum.success,
+          handoffEntity: handoff,
+        ),
+      );
     } catch (e) {
       emit(state.copyWith(signInState: HomeStateEnum.fail));
     }

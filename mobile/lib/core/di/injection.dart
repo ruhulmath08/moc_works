@@ -87,5 +87,5 @@ Future<void> configureDependencies() async {
     ),
   );
   sl.registerFactory(() => HomeBloc(handoffUseCase: sl()));
-  sl.registerFactory(() => MocVideoBloc());
+  sl.registerFactory(() => MocVideoBloc(handoffUseCase: sl()));
 }

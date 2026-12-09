@@ -64,11 +64,18 @@ class HomePage extends StatelessWidget {
             listenWhen: (state, previous) =>
                 state.signInState != previous.signInState,
             listener: (context, state) {
-              if(state.signInState == HomeStateEnum.success) {
+              if (state.signInState == HomeStateEnum.success) {
+                final handoff = state.handoffEntity;
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => BlocProvider(
-                      create: (_) => sl<MocVideoBloc>(),
+                      create: (_) {
+                        final bloc = sl<MocVideoBloc>();
+                        if (handoff != null) {
+                          bloc.add(MocVideoOpened(handoff));
+                        }
+                        return bloc;
+                      },
                       child: const MocVideoPage(),
                     ),
                   ),
