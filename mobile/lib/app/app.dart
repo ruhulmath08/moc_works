@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:moc_mobile/core/di/injection.dart';
 import 'package:moc_mobile/core/theme/app_theme.dart';
 import 'package:moc_mobile/domain/entities/auth_session_entity.dart';
-import 'package:moc_mobile/domain/use_cases/get_session_use_case.dart';
+import 'package:moc_mobile/domain/use_cases/session/get_session_use_case.dart';
 import 'package:moc_mobile/presentation/auth/bloc/sign_in_bloc.dart';
 import 'package:moc_mobile/presentation/auth/pages/login_page.dart';
+import 'package:moc_mobile/presentation/home/bloc/home_bloc.dart';
 import 'package:moc_mobile/presentation/home/home_page.dart';
 
 class MocMobileApp extends StatelessWidget {
@@ -51,7 +52,10 @@ class _SessionGateState extends State<_SessionGate> {
 
         final session = snapshot.data;
         if (session != null) {
-          return HomePage(session: session);
+          return BlocProvider(
+            create: (_) => sl<HomeBloc>(),
+            child: HomePage(session: session),
+          );
         }
 
         return BlocProvider(

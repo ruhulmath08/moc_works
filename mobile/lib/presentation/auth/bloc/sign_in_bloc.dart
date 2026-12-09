@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moc_mobile/core/error/exceptions.dart';
 import 'package:moc_mobile/data/data_source/app_preferences.dart';
 import 'package:moc_mobile/domain/entities/auth_session_entity.dart';
-import 'package:moc_mobile/domain/use_cases/save_session_use_case.dart';
-import 'package:moc_mobile/domain/use_cases/sign_in_use_case.dart';
+import 'package:moc_mobile/domain/use_cases/session/save_session_use_case.dart';
+import 'package:moc_mobile/domain/use_cases/sign_in/sign_in_use_case.dart';
 
 part 'sign_in_event.dart';
 part 'sign_in_state.dart';

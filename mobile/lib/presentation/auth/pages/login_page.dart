@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:moc_mobile/core/di/injection.dart';
 import 'package:moc_mobile/presentation/auth/bloc/sign_in_bloc.dart';
+import 'package:moc_mobile/presentation/home/bloc/home_bloc.dart';
 import 'package:moc_mobile/presentation/home/home_page.dart';
 import 'package:moc_mobile/presentation/widgets/app_button.dart';
 import 'package:moc_mobile/presentation/widgets/app_snack_bar.dart';
@@ -28,7 +30,10 @@ class LoginPage extends StatelessWidget {
                     case SignInStateEnum.success:
                       Navigator.of(context).pushAndRemoveUntil(
                         MaterialPageRoute<void>(
-                          builder: (_) => HomePage(session: state.session),
+                          builder: (_) => BlocProvider(
+                            create: (_) => sl<HomeBloc>(),
+                            child: HomePage(session: state.session),
+                          ),
                         ),
                         (_) => false,
                       );

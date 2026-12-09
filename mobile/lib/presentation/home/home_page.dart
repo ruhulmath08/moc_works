@@ -5,6 +5,9 @@ import 'package:moc_mobile/domain/entities/auth_session_entity.dart';
 import 'package:moc_mobile/domain/use_cases/clear_app_data_use_case.dart';
 import 'package:moc_mobile/presentation/auth/bloc/sign_in_bloc.dart';
 import 'package:moc_mobile/presentation/auth/pages/login_page.dart';
+import 'package:moc_mobile/presentation/home/bloc/home_bloc.dart';
+import 'package:moc_mobile/presentation/moc_video/bloc/moc_video_bloc.dart';
+import 'package:moc_mobile/presentation/moc_video/page/moc_video_page.dart';
 import 'package:moc_mobile/presentation/widgets/app_button.dart';
 import 'package:moc_mobile/presentation/widgets/app_confirm_dialog.dart';
 
@@ -57,7 +60,28 @@ class HomePage extends StatelessWidget {
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 8.0),
         child: Center(
-          child: AppButton(label: "Go to WebView", onPressed: () {}),
+          child: BlocListener<HomeBloc, HomeState>(
+            listenWhen: (state, previous) =>
+                state.signInState != previous.signInState,
+            listener: (context, state) {
+              if(state.signInState == HomeStateEnum.success) {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => BlocProvider(
+                      create: (_) => sl<MocVideoBloc>(),
+                      child: const MocVideoPage(),
+                    ),
+                  ),
+                );
+              }
+            },
+            child: AppButton(
+              label: "Go to MocVideo",
+              onPressed: () {
+                context.read<HomeBloc>().add(GoToMocVideoEvent());
+              },
+            ),
+          ),
         ),
       ),
     );
