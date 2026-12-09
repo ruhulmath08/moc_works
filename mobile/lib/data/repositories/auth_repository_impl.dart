@@ -1,5 +1,5 @@
 import 'package:moc_mobile/core/network/auth_session_store.dart';
-import 'package:moc_mobile/data/data_source/auth_remote_data_source.dart';
+import 'package:moc_mobile/data/data_source/auth/auth_remote_data_source.dart';
 import 'package:moc_mobile/data/mappers/auth_session_mapper.dart';
 import 'package:moc_mobile/domain/entities/auth_session_entity.dart';
 import 'package:moc_mobile/domain/repositories/auth_repository.dart';

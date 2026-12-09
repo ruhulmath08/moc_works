@@ -4,9 +4,9 @@ import 'package:get_it/get_it.dart';
 import 'package:moc_mobile/core/network/auth_session_store.dart';
 import 'package:moc_mobile/core/network/dio_client.dart';
 import 'package:moc_mobile/data/data_source/app_preferences.dart';
-import 'package:moc_mobile/data/data_source/auth_remote_data_source.dart';
-import 'package:moc_mobile/data/data_source/auth_remote_data_source_impl.dart';
-import 'package:moc_mobile/data/data_source/auth_session_store_impl.dart';
+import 'package:moc_mobile/data/data_source/auth/auth_remote_data_source.dart';
+import 'package:moc_mobile/data/data_source/auth/auth_remote_data_source_impl.dart';
+import 'package:moc_mobile/data/data_source/auth/auth_session_store_impl.dart';
 import 'package:moc_mobile/data/repositories/auth_repository_impl.dart';
 import 'package:moc_mobile/domain/repositories/auth_repository.dart';
 import 'package:moc_mobile/domain/use_cases/clear_app_data_use_case.dart';
@@ -39,7 +39,7 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<Dio>(() => createDio(sessionStore: sl()));
 
   sl.registerLazySingleton<AuthRemoteDataSource>(
-    () => AuthRemoteDataSourceImpl(sl()),
+    () => AuthRemoteDataSourceImpl(dio: sl()),
   );
 
   sl.registerLazySingleton<AuthRepository>(
@@ -49,6 +49,7 @@ Future<void> configureDependencies() async {
     ),
   );
 
+  /// Register use cases
   sl.registerLazySingleton(() => SignInUseCase(authRepository: sl()));
   sl.registerLazySingleton(() => SaveSessionUseCase(sl()));
   sl.registerLazySingleton(() => GetSessionUseCase(sl()));
@@ -61,6 +62,7 @@ Future<void> configureDependencies() async {
     ),
   );
 
+  /// Register blocs
   sl.registerFactory(
     () => SignInBloc(
       loginUseCase: sl(),

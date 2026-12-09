@@ -2,13 +2,13 @@ import 'package:dio/dio.dart';
 import 'package:moc_mobile/core/constants/api_constants.dart';
 import 'package:moc_mobile/core/network/api_call.dart';
 import 'package:moc_mobile/core/network/session_interceptor.dart';
-import 'package:moc_mobile/data/data_source/auth_remote_data_source.dart';
+import 'package:moc_mobile/data/data_source/auth/auth_remote_data_source.dart';
 import 'package:moc_mobile/data/models/auth_session_model.dart';
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
-  AuthRemoteDataSourceImpl(this._dio);
+  AuthRemoteDataSourceImpl({required this.dio});
 
-  final Dio _dio;
+  final Dio dio;
 
   @override
   Future<AuthSessionModel> login({
@@ -16,7 +16,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String password,
   }) {
     return apiCall(() async {
-      final response = await _dio.post<Map<String, dynamic>>(
+      final response = await dio.post<Map<String, dynamic>>(
         ApiConstants.loginPath,
         data: {
           'email': email,
