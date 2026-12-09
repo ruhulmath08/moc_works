@@ -17,13 +17,14 @@ dependencies:
   dio: 5.9.0
   flutter_secure_storage: 11.2.0
   shared_preferences: 2.5.6
+  webview_flutter: 4.14.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
-  bloc_test: ^10.0.0
-  mocktail: ^1.0.4
+  flutter_lints: 6.0.0
+  bloc_test: 10.0.0
+  mocktail: 1.0.4
 
 flutter:
   uses-material-design: true
