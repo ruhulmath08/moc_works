@@ -21,7 +21,11 @@ class ApiConstants {
     return 'http://127.0.0.1:8001';
   }
 
+  // Auth
   static const String loginPath = '/api/v1/auth/login';
   static const String signupPath = '/api/v1/auth/signup';
   static const String mePath = '/api/v1/auth/me';
+
+  // Library handoff (silent WebView into Moc Works)
+  static const String handoffPath = '/api/v1/library/handoff';
 }

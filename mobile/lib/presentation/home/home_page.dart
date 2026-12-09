@@ -5,6 +5,7 @@ import 'package:moc_mobile/domain/entities/auth_session_entity.dart';
 import 'package:moc_mobile/domain/use_cases/clear_app_data_use_case.dart';
 import 'package:moc_mobile/presentation/auth/bloc/sign_in_bloc.dart';
 import 'package:moc_mobile/presentation/auth/pages/login_page.dart';
+import 'package:moc_mobile/presentation/widgets/app_button.dart';
 import 'package:moc_mobile/presentation/widgets/app_confirm_dialog.dart';
 
 class HomePage extends StatelessWidget {
@@ -16,8 +17,7 @@ class HomePage extends StatelessWidget {
     final confirmed = await AppConfirmDialog.show(
       context,
       title: 'Log out',
-      message:
-          'Are you sure you want to log out? This will clear all app data from this device.',
+      message: 'Are you sure you want to log out? This will clear all app data from this device.',
       cancelLabel: 'Cancel',
       confirmLabel: 'Confirm',
     );
@@ -50,27 +50,14 @@ class HomePage extends StatelessWidget {
           IconButton(
             tooltip: 'Log out',
             onPressed: () => _onLogoutPressed(context),
-            icon: const Icon(Icons.logout),
+            icon: Icon(Icons.logout),
           ),
         ],
       ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Welcome${user == null ? '' : ', ${user.fullName}'}',
-                style: theme.textTheme.headlineSmall,
-                textAlign: TextAlign.center,
-              ),
-              if (user != null) ...[
-                const SizedBox(height: 8),
-                Text(user.email, style: theme.textTheme.bodyLarge),
-              ],
-            ],
-          ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 8.0),
+        child: Center(
+          child: AppButton(label: "Go to WebView", onPressed: () {}),
         ),
       ),
     );
