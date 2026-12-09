@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg2://postgres:root@localhost:5432/moc_works"
     secret_key: str = "dev-only-change-this-secret-before-deploy"
     algorithm: str = "HS256"
-    access_token_expire_minutes: int = 30
+    access_token_expire_minutes: int = 1
     refresh_token_expire_days: int = 7
     upload_dir: str = "uploads"
     max_image_bytes: int = 5 * 1024 * 1024
