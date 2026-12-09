@@ -17,28 +17,53 @@ VS Code / Cursor uses `.fvm/flutter_sdk` via [`.vscode/settings.json`](.vscode/s
 
 ## Architecture
 
-**Clean Architecture** with shared `domain` / `data` under `lib/`, and feature UI under `features/`:
+**Clean Architecture** under `lib/`:
 
 ```text
 lib/
   app/                 # App widget / composition
-  core/                # DI, errors, use case base, constants
+  core/                # DI, network, theme, constants
   domain/              # entities, repository contracts, use cases
-    auth/
   data/                # models, mappers, datasources, repository impl
+    data_source/
+      auth/            # login + secure session store
+      handoff/         # library handoff API
+  presentation/        # BLoC, pages, shared widgets
     auth/
-  features/            # presentation only (BLoC, pages, widgets)
-    auth/presentation/
-    home/presentation/
+    home/
 ```
 
 - **get_it** — centralized DI in `lib/core/di/injection.dart`
 - **flutter_bloc** — presentation state (immutable events/states)
+- **webview_flutter** — opens the Moc Works library after handoff
 - Domain does not depend on Data or Presentation
+
+## How handoff works
+
+```text
+Flutter
+  │  POST /api/v1/auth/login
+  v
+api_for_app (:8001)
+  │  POST /api/v1/library/handoff  (Bearer mobile token)
+  │  server → POST Moc Works /api/v1/auth/partner + X-Partner-Key
+  v
+Moc Works API (:8000) → handoff_code
+  │
+  v
+Flutter WebView → web/handoff?code=… → /videos
+```
+
+1. Sign in against `api_for_app` and store the mobile `access_token`.
+2. Call `POST /api/v1/library/handoff` (see `ApiConstants.handoffPath`).
+3. Open the returned `handoff_url` in a WebView soon (code expires in ~60s, one-time use).
+4. Never put `MOC_WORKS_PARTNER_KEY` / `PARTNER_API_KEY` in the app.
+
+Handoff domain/data types live under `lib/domain` and `lib/data/.../handoff/`. Wire them in DI and load the WebView from Home when you finish the UI step.
 
 ## Run
 
-Start `api_for_app` on port **8001**, then:
+Start `api_for_app` on port **8001** (and Moc Works `api` + `web` if you will open the library), then:
 
 ```bash
 fvm flutter run

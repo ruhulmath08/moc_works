@@ -4,6 +4,7 @@ Wellness video platform with:
 
 - A **FastAPI** library backend (`api/`) and **React** web app (`web/`)
 - A separate **mobile-app backend** (`api_for_app/`) for Flutter email/password login and silent WebView handoff into Moc Works
+- A **Flutter** client (`mobile/`) that signs into `api_for_app` and opens the library via WebView handoff
 
 ## Repository layout
 
@@ -12,6 +13,7 @@ Wellness video platform with:
 | [`api/`](api/)                 | Moc Works API — auth, videos, partner handoff (port **8000**)            |
 | [`web/`](web/)                 | Moc Works React UI — login, catalog, player (port **8080**)              |
 | [`api_for_app/`](api_for_app/) | Mobile backend — app users + partner handoff for Flutter (port **8001**) |
+| [`mobile/`](mobile/)           | Flutter client — login, session, library WebView handoff                 |
 | [`docs/`](docs/)               | Cross-cutting guides (partner / silent WebView login)                    |
 
 ## How the pieces fit
@@ -99,13 +101,15 @@ Seeded into `moc_works_app.app_users` by `python -m scripts.seed_demo_user` in [
 | [`api/README.md`](api/README.md)                 | Moc Works API setup, endpoints, signup/login examples, partner summary                |
 | [`web/README.md`](web/README.md)                 | React app setup, pages, session storage, continue/stop playback                       |
 | [`api_for_app/README.md`](api_for_app/README.md) | Mobile API setup, email/password signup (multipart), handoff step-by-step for Flutter |
+| [`mobile/README.md`](mobile/README.md)           | Flutter client setup (FVM), architecture, demo login, handoff checklist               |
 | [`docs/PARTNER.md`](docs/PARTNER.md)             | Full partner / silent WebView login: architecture, headers, handoff flow, security    |
 
 ### When to read which
 
 1. **Run the website only** → [`api/README.md`](api/README.md) then [`web/README.md`](web/README.md)
-2. **Integrate Flutter / another app** → [`docs/PARTNER.md`](docs/PARTNER.md) and/or the ready backend in [`api_for_app/README.md`](api_for_app/README.md)
-3. **Partner API details** (codes, errors, `X-Partner-Key`) → [`docs/PARTNER.md`](docs/PARTNER.md)
+2. **Run the Flutter app** → [`api_for_app/README.md`](api_for_app/README.md) then [`mobile/README.md`](mobile/README.md)
+3. **Integrate Flutter / another app** → [`docs/PARTNER.md`](docs/PARTNER.md) and/or the ready backend in [`api_for_app/README.md`](api_for_app/README.md)
+4. **Partner API details** (codes, errors, `X-Partner-Key`) → [`docs/PARTNER.md`](docs/PARTNER.md)
 
 ## Local URLs
 
