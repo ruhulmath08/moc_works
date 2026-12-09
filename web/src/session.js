@@ -1,4 +1,13 @@
-export const API_BASE = "http://127.0.0.1:8000";
+/** Same host as the page so Android emulator WebViews (10.0.2.2) reach the host API. */
+export const API_BASE = (() => {
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host && host !== "localhost") {
+      return `http://${host}:8000`;
+    }
+  }
+  return "http://127.0.0.1:8000";
+})();
 
 const STORAGE_KEY = "moc_session";
 
@@ -131,6 +140,9 @@ function accessTokenExpiresAt(accessToken) {
 
 function decodeBase64Url(value) {
   const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
-  const padded = normalized.padEnd(normalized.length + ((4 - (normalized.length % 4)) % 4), "=");
+  const padded = normalized.padEnd(
+    normalized.length + ((4 - (normalized.length % 4)) % 4),
+    "=",
+  );
   return atob(padded);
 }
